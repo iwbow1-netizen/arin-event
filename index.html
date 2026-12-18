@@ -862,7 +862,7 @@
               <label>희망 여행 패키지 (선택)</label>
               <div class="chips" id="pkgChips">
                 <button type="button" class="chip active" data-val="A형 (버스관광·조식/중식/입장료)">A형 (버스관광·식사/입장료 포함)</button>
-                <button type="button" class="chip" data-val="B형 (자유여행·렌터카48h)">B형 (자유여행·렌터카 48시간)</button>
+                <button type="button" class="chip" data-val="B형 (자유여행·렌터카 48시간)">B형 (자유여행·렌터카 48시간)</button>
               </div>
             </div>
 
@@ -1040,7 +1040,6 @@
       const agreeMkt = document.getElementById("agreeMkt").checked;
       const activePkg = document.querySelector("#pkgChips .chip.active");
       const pkg = activePkg ? activePkg.dataset.val : "A형 (버스관광·조식/중식/입장료)";
-
       if (!name) {
         errMsg.textContent = "성함을 입력해 주세요.";
         errMsg.style.display = "block";

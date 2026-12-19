@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<!-- PREVIEW ONLY (개선 시안 v2, 배포 전) — 2026-12-19 작성. 라이브 arin-event에는 반영하지 않음. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>[v2 미리보기] 제주도 2박3일 여행권 + 국가건강검진 3종 추가지원</title>
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --text: #141B29;
+      --text-muted: #596579;
+      --border: #E2E8F0;
+      --blue: #0B63F6;
+      --blue-dark: #0047C2;
+      --sky: #00A8E8;
+      --orange: #FF6B00;
+      --gold: #FFE14D;
+      --teal: #059669;
+      --teal-soft: rgba(5, 150, 105, 0.11);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F141D;
+        --surface: #18202C;
+        --text: #F8FAFC;
+        --text-muted: #94A3B8;
+        --border: #283345;
+        --blue: #3B82F6;
+        --blue-dark: #2563EB;
+        --teal: #34D399;
+        --teal-soft: rgba(52, 211, 153, 0.15);
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Header */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .sticky-nav {
+        background: rgba(15, 20, 29, 0.92);
+      }
+    }
+
+    .nav-brand {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-brand span {
+      color: var(--blue);
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(11, 99, 246, 0.28);
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 880px) {
+      .container {
+        max-width: 980px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        padding: 24px 20px;
+        align-items: start;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, #0077D4 0%, #0052A3 100%);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    @media (min-width: 880px) {
+      .hero {
+        border-radius: 24px;
+      }
+    }
+
+    .hero-bg {
+      position: relative;
+      padding: 22px 16px 20px;
+      background:
+        linear-gradient(180deg, rgba(0, 74, 153, 0.72) 0%, rgba(0, 54, 118, 0.45) 45%, rgba(0, 42, 92, 0.88) 100%),
+        url("jeju-hero.png") center/cover no-repeat;
+      text-align: center;
+    }
+
+    .hero-sub-badge {
+      display: inline-block;
+      background: rgba(0, 35, 85, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(0, 45, 105, 0.75);
+      padding: 7px 24px;
+      border-radius: 999px;
+      font-family: "Do Hyeon", Jua, Pretendard, sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero h1 {
+      font-family: "Do Hyeon", Jua, Pretendard, sans-serif;
+      font-size: 27px;
+      line-height: 1.28;
+      margin: 0 0 8px;
+      font-weight: 400;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero h1 .yellow {
+      color: var(--gold);
+      font-size: 30px;
+    }
+
+    .hero-note {
+      font-size: 13px;
+      opacity: 0.94;
+      margin: 0 0 16px;
+      font-weight: 600;
+    }
+
+    /* Boarding Pass SVG Card */
+    .ticket-visual {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 16px;
+      padding: 14px 16px;
+      max-width: 380px;
+      margin: 0 auto 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      text-align: left;
+      position: relative;
+      border-top: 5px solid #00A8E8;
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0284C7;
+      margin-bottom: 8px;
+    }
+
+    .ticket-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-top: 1px dashed #CBD5E1;
+      border-bottom: 1px dashed #CBD5E1;
+    }
+
+    .ticket-city strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .ticket-city span {
+      font-size: 11px;
+      color: #64748B;
+      font-weight: 600;
+    }
+
+    .ticket-plane {
+      font-size: 20px;
+      color: #0284C7;
+    }
+
+    .ticket-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .ticket-badge {
+      background: #E0F2FE;
+      color: #0369A1;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* 3-col free strip */
+    .free-strip {
+      background: rgba(0, 20, 48, 0.72);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .free-strip div span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+
+    /* Choice 1 vs 2 */
+    .choice-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .choice-box {
+      padding: 16px 12px;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .choice-box.c1 {
+      background: linear-gradient(145deg, #00AEEF 0%, #0082C8 100%);
+    }
+
+    .choice-box.c2 {
+      background: linear-gradient(145deg, #0E4D92 0%, #072F5F 100%);
+    }
+
+    .choice-tag {
+      display: inline-block;
+      background: #FFFFFF;
+      color: #0052A3;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .choice-box h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .choice-box p {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.92;
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .section {
+      padding: 18px 14px 4px;
+    }
+
+    @media (min-width: 880px) {
+      .section {
+        padding: 18px 0 4px;
+      }
+    }
+
+    .sec-title {
+      text-align: center;
+      font-family: "Do Hyeon", Jua, Pretendard, sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0 0 12px;
+    }
+
+    .sec-title span {
+      color: var(--orange);
+    }
+
+    .photo-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .promo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .promo-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .promo-card-body {
+      padding: 14px 16px;
+    }
+
+    .promo-card-body h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .promo-card-body h3 em {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .promo-card-body p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Health Checkup Bonus Banner */
+    .bonus-card {
+      background: var(--surface);
+      border: 2px solid var(--teal);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-top: 14px;
+    }
+
+    .bonus-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bonus-head img {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .bonus-head h3 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .pill-teal {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .exam-item {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .expert-card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1.5px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .expert-card img {
+      width: 92px;
+      height: 112px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center 22%;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .expert-badge {
+      display: inline-block;
+      background: #1B2A4A;
+      color: #FCD34D;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .expert-card h3 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .expert-card p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Form */
+    .form-wrap {
+      padding: 18px 14px 0;
+    }
+
+    @media (min-width: 880px) {
+      .form-wrap {
+        padding: 0;
+        position: sticky;
+        top: 66px;
+      }
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 2px solid var(--blue);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-card h2 {
+      font-family: "Do Hyeon", Jua, Pretendard, sans-serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0 0 4px;
+      text-align: center;
+    }
+
+    .form-sub {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--blue);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.active {
+      border-color: var(--blue);
+      background: rgba(11, 99, 246, 0.12);
+      color: var(--blue);
+    }
+
+    .agree-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      font-size: 12.5px;
+    }
+
+    .agree-all {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .agree-all .agree-label {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .agree-item + .agree-item {
+      margin-top: 9px;
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .agree-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .agree-label input {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--blue);
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    .agree-detail {
+      display: none;
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      font-size: 11.2px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .agree-detail.open {
+      display: block;
+    }
+
+    .cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: #134E2E;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 15px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 20px rgba(19, 78, 46, 0.28);
+    }
+
+    .error-msg {
+      color: #EF4444;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .done-box {
+      display: none;
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .done-box.show {
+      display: block;
+    }
+
+    .done-summary {
+      text-align: left;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin: 12px 0;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .compliance-foot {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      padding: 12px 14px;
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+    }
+
+    .edit-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* Business info summary card */
+    .biz-summary {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .biz-row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .biz-row + .biz-row {
+      margin-top: 10px;
+    }
+
+    .biz-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      padding-top: 1px;
+    }
+
+    .biz-value {
+      font-weight: 800;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .biz-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-top: 4px;
+    }
+
+    .biz-link {
+      display: inline-block;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .compliance-foot--modal {
+      margin-top: 0;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* Business license modal (bottom sheet) */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .biz-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 12, 20, 0.62);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .biz-modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .biz-modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 22px 22px 0 0;
+      padding: 22px 20px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.32);
+      transform: translateY(100%);
+      transition: transform 0.26s ease;
+    }
+
+    .biz-modal-overlay.open .biz-modal {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      .biz-modal-overlay {
+        align-items: center;
+        padding: 20px;
+      }
+
+      .biz-modal {
+        border-radius: 22px;
+        transform: translateY(24px);
+      }
+
+      .biz-modal-overlay.open .biz-modal {
+        transform: translateY(0);
+      }
+    }
+
+    .biz-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .biz-modal-head h3 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .biz-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    .biz-modal-list {
+      margin: 0;
+    }
+
+    .biz-modal-item + .biz-modal-item {
+      margin-top: 14px;
+    }
+
+    .biz-modal-item dt {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .biz-modal-item dd {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .biz-modal-confirm {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: var(--text);
+      color: var(--surface);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .trust-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 0 auto; max-width: 380px; }
+    .trust-row span { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); color: #FFFFFF; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
+    .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 10px; text-align: center; box-shadow: var(--shadow); }
+    .step-no { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #FFFFFF; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+    .step-card strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+    .step-card p { margin: 0; font-size: 11.5px; color: var(--text-muted); line-height: 1.4; word-break: keep-all; }
+    .who-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .who-list li { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 12px; padding: 11px 13px; font-size: 13px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+    .faq-card { margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); }
+    .faq-card h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+    .faq-item + .faq-item { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .faq-item strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+    .faq-item p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .quick-chip { margin-top: 6px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text-muted); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .mobile-cta { display: none; }
+
+    /* v2 preview notice banner */
+    .preview-banner { background: #FFF7D6; color: #5C4300; border-bottom: 1px solid #F2D97A; font-size: 12px; font-weight: 700; line-height: 1.5; padding: 8px 14px; text-align: center; word-break: keep-all; }
+    .preview-banner strong { font-weight: 900; }
+    .preview-banner a { color: inherit; font-weight: 800; text-underline-offset: 2px; white-space: nowrap; }
+    @media (prefers-color-scheme: dark) {
+      .preview-banner { background: #3A2F0B; color: #FFE9A8; border-bottom-color: #5C4A12; }
+    }
+
+    /* FAQ accordion */
+    .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin: 6px 0 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .quick-chip:active { background: rgba(11, 99, 246, 0.12); border-color: var(--blue); color: var(--blue); }
+
+    /* Preview-only extras (comparison of v4 thumb + 9:16 v2) */
+    .preview-extra { max-width: 520px; margin: 18px auto 0; padding: 0 14px; }
+    @media (min-width: 880px) { .preview-extra { max-width: 980px; padding: 0 20px; } }
+    .preview-extra-card { background: var(--surface); border: 1px dashed #E0B93A; border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+    .preview-extra-card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+    .preview-extra-card > p { margin: 0 0 12px; font-size: 12px; color: var(--text-muted); line-height: 1.45; word-break: keep-all; }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .compare-item { display: block; text-decoration: none; color: inherit; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg); }
+    .compare-thumb { width: 100%; height: 200px; object-fit: contain; display: block; background: #E9EEF5; }
+    .compare-body { padding: 9px 10px 10px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); word-break: keep-all; }
+    .compare-body strong { display: block; font-size: 12.5px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+    .compare-more { display: inline-block; margin-top: 5px; font-weight: 800; color: var(--blue); }
+    .preview-extra-foot { margin: 12px 0 0; font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+    .preview-extra-foot a { color: var(--blue); font-weight: 800; text-decoration: none; }
+
+    @media (max-width: 879px) {
+      .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.95); border-top: 1px solid var(--border); }
+      .mobile-cta a { display: block; text-align: center; background: #FFE14D; color: #111827; font-weight: 900; font-size: 16px; padding: 14px; border-radius: 14px; text-decoration: none; }
+      body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="nav-brand">✈️ <span>제주항공여행권</span> + 🏥 국가건강검진+3종</div>
+    <a class="nav-cta" href="#applyForm">신청하기</a>
+  </header>
+
+  <div class="preview-banner" role="note">🔎 <strong>참고: 이 페이지는 v2 개선 시안 미리보기입니다.</strong> 실제 고객용 페이지가 아니며, 신청서를 제출해도 실제로 접수되지 않습니다. · <a href="../">기존 라이브 랜딩 보기</a></div>
+
+  <div class="container">
+    <div class="left-col">
+      <section class="hero">
+        <div class="hero-bg">
+          <div class="hero-sub-badge">유효기간 2027-12-30 · 이벤트 할인상품권</div>
+          <div><span class="hero-pill">제주 2박3일 여행상품권</span></div>
+          <h1>보험점검 상담만 받아도<br><span class="yellow">제주 2박 3일 + VVIP 건강검진권!</span></h1>
+          <p class="hero-note">가입 강요 없는 1:1 무료 보장분석 · 상담 완료 시 2종 혜택 증정</p>
+
+          <div class="ticket-visual">
+            <div class="ticket-top">
+              <span>JEJU 2N3D TRAVEL VOUCHER</span>
+              <span>2인 기준</span>
+            </div>
+            <div class="ticket-route">
+              <div class="ticket-city">
+                <span>FROM</span>
+                <strong>전국 공항</strong>
+              </div>
+              <div class="ticket-plane">✈️</div>
+              <div class="ticket-city" style="text-align:right;">
+                <span>TO</span>
+                <strong>JEJU 제주</strong>
+              </div>
+            </div>
+            <div class="ticket-bottom">
+              <span>왕복항공 + 숙박 2박 + 버스투어/렌터카</span>
+              <span class="ticket-badge">혜택 증정</span>
+            </div>
+          </div>
+
+          <a href="#applyForm" style="display:block;max-width:380px;margin:0 auto 10px;background:#FFE14D;color:#111827;font-weight:900;font-size:16px;padding:14px;border-radius:14px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,0.25);">🎁 30초 만에 2종 혜택 무료 신청하기 ↓</a>
+          <div class="trust-row"><span>✓ 가입 강요 없음</span><span>✓ 상담·분석 무료</span><span>✓ 30초 신청</span></div>
+        </div>
+
+        <div class="free-strip">
+          <div><span>✈️</span>왕복 항공 + 숙박 2박</div>
+          <div><span>🍽️</span>A형 조식·중식·입장료</div>
+          <div><span>🚗</span>B형 렌터카 48시간</div>
+        </div>
+
+        <div class="choice-split">
+          <div class="choice-box c1">
+            <span class="choice-tag">A형 · 버스관광 패키지</span>
+            <h3>왕복항공 + 호텔 2박<br>(조식 포함)</h3>
+            <p>+ 버스관광 (중식 포함)<br>+ 투어 입장비 전액 포함</p>
+          </div>
+          <div class="choice-box c2">
+            <span class="choice-tag">B형 · 자유여행 패키지</span>
+            <h3>왕복항공 + 펜션·리조트 2박</h3>
+            <p>+ 렌터카 48시간<br>내 맘대로 자유일정</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="sec-title">진행 방법 <span>3단계</span></h2>
+        <div class="step-grid">
+          <div class="step-card"><span class="step-no">1</span><strong>신청서 작성</strong><p>성함·연락처 등 30초 입력</p></div>
+          <div class="step-card"><span class="step-no">2</span><strong>전화 상담</strong><p>편한 시간에 1:1 보장 점검</p></div>
+          <div class="step-card"><span class="step-no">3</span><strong>분석·혜택 안내</strong><p>보장 분석표와 2종 혜택 안내</p></div>
+        </div>
+
+        <h2 class="sec-title" style="margin-top:18px">이런 분께 <span>추천해요</span></h2>
+        <ul class="who-list">
+          <li>매달 보험료는 내는데, 무엇을 보장받는지 잘 모르겠다</li>
+          <li>가입한 지 오래돼 보장이 겹치거나 빠진 부분이 있는 것 같다</li>
+          <li>지금 보험을 바꾸지 않고 보장만 먼저 점검받고 싶다</li>
+        </ul>
+
+        <h2 class="sec-title">2박 3일 2인 <span>패키지 상세 안내</span></h2>
+        <div class="photo-grid">
+          <div class="promo-card">
+            <img src="jeju-resort.png" alt="제주 협력 호텔 및 펜션 리조트 2박">
+            <div class="promo-card-body">
+              <h3>🏨 협력 호텔 · 리조트 <em>2박 제공</em></h3>
+              <p>A형은 조식 포함 협력 호텔 2박, B형은 펜션·리조트 2박이 제공됩니다.</p>
+            </div>
+          </div>
+
+          <div class="promo-card">
+            <img src="jeju-bus.png" alt="A형 버스관광 패키지">
+            <div class="promo-card-body">
+              <h3>🚌 A형 버스관광 <em>(조식·중식·입장비 포함)</em></h3>
+              <p>호텔 조식과 투어 중식, 주요 관광지 입장비까지 모두 포함되어 편하게 여행하실 수 있어요.</p>
+            </div>
+          </div>
+
+          <div class="promo-card">
+            <img src="jeju-drive.png" alt="B형 자유여행 렌터카 48시간">
+            <div class="promo-card-body">
+              <h3>🚗 B형 자유여행 <em>(렌터카 48시간)</em></h3>
+              <p>원하는 코스로 자유롭게 다니실 수 있도록 48시간 렌터카를 함께 제공합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="compliance-foot" style="margin-top:12px;">
+          <strong>[여행상품권 이용 및 본인부담금 안내]</strong><br>
+          • <strong>본인부담금:</strong> 제주프리투어(주) 예약 시 <strong>1인 178,000원 (2인 기준)</strong> 이벤트 할인상품권<br>
+          • <strong>별도 요금:</strong> 항공 유류세, 공항세, 샌딩비 등은 별도 적용됩니다.<br>
+          • <strong>기준 일정:</strong> 비수기 일~수요일 출발 기준금액이며, 이외 날짜·준성수기·성수기·연휴는 추가요금이 적용됩니다.<br>
+          • <strong>예약 조건:</strong> 출발 3주 전 예약 필수 / 협력호텔 지정 예약 (유효기간: 2027-12-30까지, 개인 매매 불가)
+        </div>
+
+        <div class="bonus-card">
+          <div class="bonus-head">
+            <img src="checkup-card.png" alt="국가건강검진 및 상복부·골밀도·심전도 추가 검진권">
+            <div>
+              <h3>여기에 하나 더! VVIP 건강검진권 추가 지원</h3>
+              <span class="pill-teal">국가건강검진 + 상복부·골밀도·심전도</span>
+            </div>
+          </div>
+          <div class="exam-grid">
+            <div class="exam-item">✓ 국가건강검진</div>
+            <div class="exam-item">✓ 상복부 초음파</div>
+            <div class="exam-item">✓ 골밀도 검사</div>
+            <div class="exam-item">✓ 심전도 검사</div>
+          </div>
+          <p style="margin:10px 0 0;font-size:11.5px;color:#475569;line-height:1.45;">※ 제휴 검진센터에서 국가건강검진 진행 시 상복부 초음파·골밀도·심전도 검사가 함께 지원되는 구성입니다.</p>
+        </div>
+
+        <div class="faq-card">
+          <h3>자주 묻는 질문</h3>
+          <details class="faq-item" open><summary>Q. 점검·상담 비용이 드나요?</summary><p>아니요. 보장분석 상담은 무료입니다.</p></details>
+          <details class="faq-item"><summary>Q. 상담받으면 꼭 가입해야 하나요?</summary><p>아니요. 가입 강요는 없습니다. 점검 결과만 받아보셔도 됩니다.</p></details>
+          <details class="faq-item"><summary>Q. 어떤 정보를 준비해야 하나요?</summary><p>성함·연락처·상담 가능 지역과 대략의 월 보험료만 적어주시면 됩니다. 증권 사진은 상담 때 함께 보시면 됩니다.</p></details>
+        </div>
+
+      </section>
+    </div>
+
+    <div class="form-wrap" id="applyForm">
+      <section class="form-card">
+        <div id="formView">
+          <h2>🎁 30초 무료 점검 &amp; 혜택 신청</h2>
+          <p class="form-sub"><strong>가입 강요 없음</strong> · 15년 차 전문가가 1:1로 꼼꼼히 봐드려요.</p>
+
+          <form id="leadForm" novalidate>
+            <div class="field">
+              <label for="name">성함</label>
+              <input id="name" type="text" placeholder="홍길동" autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="phone">연락처</label>
+              <input id="phone" type="tel" placeholder="010-1234-5678" inputmode="numeric">
+            </div>
+
+            <div class="field">
+              <label for="region">상담 가능 지역</label>
+              <input id="region" type="text" placeholder="예: 경기도 화성시 동탄">
+            </div>
+
+            <div class="field">
+              <label for="premium">현재 납부중인 보험료(가족포함)</label>
+              <input id="premium" type="text" placeholder="예) 월 25만원 (모르시면 '잘 모름' 입력)">
+              <button type="button" class="quick-chip" onclick="document.getElementById('premium').value='잘 모름'">잘 모름</button>
+            </div>
+
+            <div class="field">
+              <label>희망 여행 패키지 (선택)</label>
+              <div class="chips" id="pkgChips">
+                <button type="button" class="chip active" data-val="A형 (버스관광·조식/중식/입장료)">A형 (버스관광·식사/입장료 포함)</button>
+                <button type="button" class="chip" data-val="B형 (자유여행·렌터카 48시간)">B형 (자유여행·렌터카 48시간)</button>
+              </div>
+            </div>
+
+            <div class="agree-box">
+              <div class="agree-row agree-all">
+                <label class="agree-label">
+                  <input type="checkbox" id="agreeAll">
+                  <span>약관 전체 동의 (선택 항목 포함)</span>
+                </label>
+              </div>
+
+              <div class="agree-item">
+                <div class="agree-row">
+                  <label class="agree-label">
+                    <input type="checkbox" id="agreeCollect" class="agree-sub">
+                    <span>[필수] 개인정보 수집·이용 동의</span>
+                  </label>
+                  <button type="button" class="toggle-btn" data-target="detailCollect">내용 보기</button>
+                </div>
+                <div class="agree-detail" id="detailCollect">
+                  • <strong>수집·이용자:</strong> 아린마케팅 (개인정보 관리책임자: 정수환 / 소속: (주)케이엠아이에셋)<br>
+                  • <strong>수집 목적:</strong> 이벤트 참여 시 보험 리모델링·보장분석 및 미청구 보험금 상담 활용(전화, 문자), 이벤트 혜택(제주 2박3일 여행상품권·종합건강검진권) 신청 접수 및 제공<br>
+                  • <strong>수집 항목:</strong> 성함, 연락처(휴대전화번호), 상담 가능 지역, 현재 납부중인 보험료(가족포함), 희망 여행 패키지<br>
+                  • <strong>보유 및 이용 기간:</strong> 상담 목적 달성 및 혜택 제공 완료 시까지 (단, 관계 법령에 따라 보존할 필요가 있는 경우 해당 법령에서 정한 기간까지 보관, 최대 1년)<br>
+                  • <strong>동의 거부 권리:</strong> 귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으나, 동의를 거부할 경우 무료 상담 및 이벤트 혜택 신청·제공이 제한됩니다.
+                </div>
+              </div>
+
+              <div class="agree-item">
+                <div class="agree-row">
+                  <label class="agree-label">
+                    <input type="checkbox" id="agreeThird" class="agree-sub">
+                    <span>[필수] 개인정보 제3자 제공 및 위탁 동의</span>
+                  </label>
+                  <button type="button" class="toggle-btn" data-target="detailThird">내용 보기</button>
+                </div>
+                <div class="agree-detail" id="detailThird">
+                  • <strong>제공받는 자(위탁업체):</strong> (주)영진에셋, (주)케이엠아이에셋(KMI에셋), 인카금융서비스(주), 신한라이프, 제주프리투어(주)(여행상품권 예약·발급), 제휴 건강검진 센터(건강검진권 예약·발급)<br>
+                  • <strong>수탁업체 및 위탁업무:</strong> 아린마케팅(담당: 정수환) — 광고를 통한 개인정보 처리 및 보관, 서버 관리, 방문 상담 수락 여부 확인<br>
+                  • <strong>제공 목적:</strong> 보험 리모델링·보장분석 및 미청구 보험금 상담 활용(전화·문자·방문 상담), 이벤트 혜택(제주도 2박3일 여행상품권, 종합건강검진권) 발송·예약 확인<br>
+                  • <strong>제공 항목:</strong> 성함, 연락처(휴대전화번호), 상담 가능 지역, 현재 납부중인 보험료(가족포함), 희망 여행 패키지<br>
+                  • <strong>보유 및 이용 기간:</strong> 동의받은 기간 만료 및 제공 목적 달성 시까지 지체 없이 파기 (관계 법령상 보존 의무가 있는 경우 해당 기간까지 보관, 최대 1년)<br>
+                  • <strong>개인정보 관리책임자 및 동의철회:</strong> 아린마케팅 정수환 (iwbow@naver.com)<br>
+                  • <strong>동의 거부 권리:</strong> 귀하는 개인정보 제3자 제공 및 위탁 동의를 거부할 권리가 있으나, 동의를 거부할 경우 이벤트 혜택 제공 및 상담 신청이 제한됩니다.
+                </div>
+              </div>
+
+              <div class="agree-item">
+                <div class="agree-row">
+                  <label class="agree-label">
+                    <input type="checkbox" id="agreeMkt" class="agree-sub">
+                    <span>[선택] 마케팅 및 이벤트 정보 수신 동의</span>
+                  </label>
+                  <button type="button" class="toggle-btn" data-target="detailMkt">내용 보기</button>
+                </div>
+                <div class="agree-detail" id="detailMkt">
+                  • <strong>수신 목적:</strong> 추가 보험 정보, 맞춤 혜택 및 이벤트 안내<br>
+                  • <strong>수신 채널:</strong> 전화, 문자(SMS/MMS), 카카오톡<br>
+                  • <strong>보유 및 이용 기간:</strong> 동의 철회 시 또는 1년<br>
+                  • <strong>동의 거부 안내:</strong> 선택 항목이므로 동의하지 않으셔도 본 이벤트 신청 및 혜택 제공에는 제한이 없습니다.
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="cta-btn">신청하기</button>
+            <div class="error-msg" id="errMsg"></div>
+          </form>
+        </div>
+
+        <div class="done-box" id="doneView">
+          <div style="font-size:38px;margin-bottom:6px;">🎉</div>
+          <h3 style="margin:0 0 6px;">신청이 접수되었습니다!</h3>
+          <p style="margin:0;font-size:13px;color:var(--text-muted);">담당 전문가가 확인 후 순차적으로 연락드리겠습니다.</p>
+          <div class="done-summary" id="doneSummary"></div>
+          <button type="button" class="reset-btn" id="resetPreview">다시 입력해 보기</button>
+        </div>
+      </section>
+
+      <div class="biz-summary" aria-label="사업자 정보 요약">
+        <div class="biz-row">
+          <span class="biz-label">신청항목</span>
+          <span class="biz-value">제주여행권 / VVIP건강검진권</span>
+        </div>
+        <div class="biz-row">
+          <span class="biz-label">상호명</span>
+          <div>
+            <div class="biz-value">아린마케팅</div>
+            <div class="biz-links">
+              <button type="button" class="biz-link" id="openBizModal" aria-haspopup="dialog" aria-controls="bizModal">사업자등록증 보기</button>
+              <button type="button" class="biz-link" id="openNoticeModal" aria-haspopup="dialog" aria-controls="noticeModal">보험광고 필수 안내 보기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="preview-extra" aria-label="v2 개선 시안 비교">
+    <div class="preview-extra-card">
+      <h2>🖼️ 이번에 함께 제안한 소재 시안</h2>
+      <p>참고: 이 페이지는 <strong>v2 개선 시안 미리보기</strong>입니다. 아래 이미지를 누르면 원본 크기로 볼 수 있어요.</p>
+      <div class="compare-grid">
+        <a class="compare-item" href="card-feed-thumb-v4.jpg" target="_blank" rel="noopener">
+          <img class="compare-thumb" src="card-feed-thumb-v4.jpg" alt="당근 피드 썸네일 v4 시안" loading="lazy">
+          <div class="compare-body">
+            <strong>① 피드 썸네일 v4</strong>
+            좌상단 "보험점검만 받아도" 배지 + 하단 "무료 보장분석 · 가입 강요 없음 · 본인부담금 1인 17.8만원 별도" 띠 추가
+            <span class="compare-more">원본 보기 →</span>
+          </div>
+        </a>
+        <a class="compare-item" href="card-leadform-v2-9x16.jpg" target="_blank" rel="noopener">
+          <img class="compare-thumb" src="card-leadform-v2-9x16.jpg" alt="당근 리드폼 9:16 상세 이미지 v2 시안" loading="lazy">
+          <div class="compare-body">
+            <strong>② 리드폼 9:16 v2</strong>
+            최상단에 "보험점검 상담만 받아도 / 제주 2박3일 + VVIP 건강검진권!" 후킹 블록 배치
+            <span class="compare-more">원본 보기 →</span>
+          </div>
+        </a>
+      </div>
+      <p class="preview-extra-foot">※ 두 이미지 모두 시안이며, 실제 당근 소재 반영은 준법감시 심의·당근 재심사 통과 후에만 진행합니다. · <a href="../">현재 라이브 랜딩(v1) 보기 →</a></p>
+    </div>
+  </section>
+
+  <div class="biz-modal-overlay" id="bizModal" role="dialog" aria-modal="true" aria-labelledby="bizModalTitle" aria-hidden="true">
+    <div class="biz-modal">
+      <div class="biz-modal-head">
+        <h3 id="bizModalTitle">사업자 등록증</h3>
+        <button type="button" class="biz-modal-close" id="closeBizModal" aria-label="닫기">×</button>
+      </div>
+      <dl class="biz-modal-list">
+        <div class="biz-modal-item">
+          <dt>사업자등록번호</dt>
+          <dd>203-68-68220</dd>
+        </div>
+        <div class="biz-modal-item">
+          <dt>상호명</dt>
+          <dd>아린마케팅</dd>
+        </div>
+        <div class="biz-modal-item">
+          <dt>대표자명</dt>
+          <dd>정수환</dd>
+        </div>
+        <div class="biz-modal-item">
+          <dt>소재지</dt>
+          <dd>경기도 화성시 동탄대로 706, 733호</dd>
+        </div>
+      </dl>
+      <button type="button" class="biz-modal-confirm" id="confirmBizModal">확인</button>
+    </div>
+  </div>
+
+  <div class="biz-modal-overlay" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle" aria-hidden="true">
+    <div class="biz-modal">
+      <div class="biz-modal-head">
+        <h3 id="noticeModalTitle">보험광고 필수 안내</h3>
+        <button type="button" class="biz-modal-close" id="closeNoticeModal" aria-label="닫기">×</button>
+      </div>
+      <div class="compliance-foot compliance-foot--modal">
+        <strong>[사업자 및 보험광고 필수 안내]</strong><br>
+        • 광고주(사업자): 아린마케팅 (사업자등록번호: 203-68-68220, 대표자: 정수환)<br>
+        • 사업장 소재지: 경기도 화성시 동탄대로 706, 733호<br>
+        • 보험대리점: (주)케이엠아이에셋 (대리점 등록번호: 2005118591) · 보험설계사: 정수환 (설계사 등록번호: 20140383080010)<br>
+        • 문의: iwbow@naver.com<br>
+        • 준법감시인 심의필: KMI에셋준법 심의필 제20261200019호 (유효기간: 2026.12.18.~2027.12.17.)<br>
+        • 금융상품에 관한 계약 체결 전에 상품설명서 및 약관을 반드시 읽어보시기 바랍니다.<br>
+        • 일반 금융소비자는 금융상품판매업자 등으로부터 충분한 설명을 받을 권리가 있으며, 해당 설명을 이해하신 후 거래하시기 바랍니다.<br>
+        • 본 자료는 보험 광고에 관한 규정을 준수하여 제작된 업무광고이며, 유효기간은 심의일로부터 1년입니다.<br>
+        • 보험 계약자가 기존 보험계약을 해지하고 새로운 보험계약을 체결하는 과정에서 발생할 수 있는 불이익:<br>
+        &nbsp;&nbsp;1. 질병이력, 연령 증가 등으로 가입이 거절되거나 보험료가 인상될 수 있습니다.<br>
+        &nbsp;&nbsp;2. 가입상품에 따라 새로운 면책기간 적용 및 보장 제한 등 기타 불이익이 발생할 수 있습니다.<br>
+        • 상기 내용은 모집종사자 개인의 의견이며, 계약체결에 따른 이익 또는 손실은 보험계약자 및 피보험자에게 귀속됩니다.<br>
+      </div>
+      <button type="button" class="biz-modal-confirm" id="confirmNoticeModal">확인</button>
+    </div>
+  </div>
+
+  <div class="mobile-cta"><a href="#applyForm">🎁 30초 만에 2종 혜택 무료 신청하기</a></div>
+
+  <script>
+    // v2 미리보기: 실제 Google Forms(고객 DB)로 전송하지 않고 화면 확인만 되도록 막아 둠
+    const PREVIEW_MODE = true;
+
+    const form = document.getElementById("leadForm");
+    const errMsg = document.getElementById("errMsg");
+    const formView = document.getElementById("formView");
+    const doneView = document.getElementById("doneView");
+    const doneSummary = document.getElementById("doneSummary");
+    const submitBtn = form.querySelector(".cta-btn");
+
+    // Google Forms "아린마케팅 무료 보장분석 이벤트 신청" 응답 주소 / 항목 ID
+    const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSevK2QiXPaM45tA4okHiDbEHkhMoGgBabXIa3xOfQ7-UB-jGQ/formResponse";
+    const ENTRY = {
+      name: "entry.1100878166",
+      phone: "entry.1627449617",
+      region: "entry.1311154674",
+      premium: "entry.992554425",
+      pkg: "entry.954270906",
+      agreeCollect: "entry.254956751",
+      agreeThird: "entry.1011082977",
+      agreeMkt: "entry.155767088",
+      source: "entry.1006781871"
+    };
+
+    document.querySelectorAll("#pkgChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#pkgChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    const agreeAll = document.getElementById("agreeAll");
+    const agreeSubs = Array.from(document.querySelectorAll(".agree-sub"));
+
+    agreeAll.addEventListener("change", () => {
+      agreeSubs.forEach((cb) => { cb.checked = agreeAll.checked; });
+    });
+
+    agreeSubs.forEach((cb) => {
+      cb.addEventListener("change", () => {
+        agreeAll.checked = agreeSubs.every((item) => item.checked);
+      });
+    });
+
+    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.classList.toggle("open");
+      });
+    });
+
+    const modalItems = [
+      {
+        modal: document.getElementById("bizModal"),
+        trigger: document.getElementById("openBizModal"),
+        close: document.getElementById("closeBizModal"),
+        confirm: document.getElementById("confirmBizModal")
+      },
+      {
+        modal: document.getElementById("noticeModal"),
+        trigger: document.getElementById("openNoticeModal"),
+        close: document.getElementById("closeNoticeModal"),
+        confirm: document.getElementById("confirmNoticeModal")
+      }
+    ];
+    let lastFocusedBeforeModal = null;
+
+    function openModal(item) {
+      lastFocusedBeforeModal = document.activeElement;
+      item.modal.classList.add("open");
+      item.modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      item.close.focus();
+    }
+
+    function closeModal(modal) {
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastFocusedBeforeModal && lastFocusedBeforeModal.focus) lastFocusedBeforeModal.focus();
+    }
+
+    modalItems.forEach((item) => {
+      item.trigger.addEventListener("click", () => openModal(item));
+      item.close.addEventListener("click", () => closeModal(item.modal));
+      item.confirm.addEventListener("click", () => closeModal(item.modal));
+      item.modal.addEventListener("click", (e) => {
+        if (e.target === item.modal) closeModal(item.modal);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modalItems.forEach((item) => closeModal(item.modal));
+    });
+
+    document.getElementById("phone").addEventListener("input", (e) => {
+      let v = e.target.value.replace(/[^0-9]/g, "").slice(0, 11);
+      if (v.length >= 8) v = v.replace(/(\d{3})(\d{4})(\d{1,4})/, "$1-$2-$3");
+      else if (v.length >= 4) v = v.replace(/(\d{3})(\d{1,4})/, "$1-$2");
+      e.target.value = v;
+    });
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function showDone(data) {
+      formView.style.display = "none";
+      doneView.classList.add("show");
+      doneSummary.innerHTML =
+        `<strong>성함:</strong> ${escapeHtml(data.name)}<br>` +
+        `<strong>연락처:</strong> ${escapeHtml(data.phone)}<br>` +
+        `<strong>지역:</strong> ${escapeHtml(data.region || "미입력")}<br>` +
+        `<strong>현재 납부중인 보험료(가족포함):</strong> ${escapeHtml(data.premium || "미입력")}<br>` +
+        `<strong>희망 패키지:</strong> ${escapeHtml(data.pkg)}`;
+      if (PREVIEW_MODE) {
+        doneSummary.innerHTML += '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);color:#B45309;font-weight:800;">🔎 미리보기 모드입니다. 위 내용은 실제로 전송·저장되지 않았습니다.</div>';
+      }
+      doneView.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    document.getElementById("resetPreview").addEventListener("click", () => {
+      form.reset();
+      agreeSubs.forEach((cb) => { cb.checked = false; });
+      agreeAll.checked = false;
+      document.querySelectorAll("#pkgChips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+      document.querySelectorAll(".agree-detail.open").forEach((d) => d.classList.remove("open"));
+      doneView.classList.remove("show");
+      formView.style.display = "";
+      formView.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errMsg.style.display = "none";
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const region = document.getElementById("region").value.trim();
+      const premium = document.getElementById("premium").value.trim();
+      const agreeCollect = document.getElementById("agreeCollect").checked;
+      const agreeThird = document.getElementById("agreeThird").checked;
+      const agreeMkt = document.getElementById("agreeMkt").checked;
+      const activePkg = document.querySelector("#pkgChips .chip.active");
+      const pkg = activePkg ? activePkg.dataset.val : "A형 (버스관광·조식/중식/입장료)";
+      if (!name) {
+        errMsg.textContent = "성함을 입력해 주세요.";
+        errMsg.style.display = "block";
+        return;
+      }
+      if (phone.replace(/[^0-9]/g, "").length < 10) {
+        errMsg.textContent = "올바른 연락처를 입력해 주세요.";
+        errMsg.style.display = "block";
+        return;
+      }
+      if (!region) {
+        errMsg.textContent = "상담 가능 지역을 입력해 주세요.";
+        errMsg.style.display = "block";
+        return;
+      }
+      if (!premium) {
+        errMsg.textContent = "현재 납부중인 보험료(가족포함)를 입력해 주세요. 모르시면 '잘 모름'이라고 적어 주세요.";
+        errMsg.style.display = "block";
+        return;
+      }
+      if (!agreeCollect || !agreeThird) {
+        errMsg.textContent = "필수 약관(개인정보 수집·이용 및 제3자 제공)에 모두 동의해 주세요.";
+        errMsg.style.display = "block";
+        return;
+      }
+
+      if (PREVIEW_MODE) {
+        showDone({ name, phone, region, premium, pkg });
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append(ENTRY.name, name);
+      formData.append(ENTRY.phone, phone);
+      formData.append(ENTRY.region, region);
+      formData.append(ENTRY.premium, premium);
+      formData.append(ENTRY.pkg, pkg);
+      formData.append(ENTRY.agreeCollect, "동의합니다");
+      formData.append(ENTRY.agreeThird, "동의합니다");
+      if (agreeMkt) formData.append(ENTRY.agreeMkt, "동의합니다");
+      formData.append(ENTRY.source, "당근 웹사이트 방문 유도");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "신청 중...";
+
+      fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body: formData })
+        .then(() => {
+          showDone({ name, phone, region, premium, pkg });
+        })
+        .catch(() => {
+          errMsg.textContent = "신청 전송에 실패했어요. 잠시 후 다시 시도해 주세요.";
+          errMsg.style.display = "block";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "신청하기";
+        });
+    });
+  </script>
+</body>
+</html>

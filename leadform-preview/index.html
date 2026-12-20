@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff6f0f">
+<title>당근 리드폼 미리보기 · 아린마케팅</title>
+<style>
+  :root{
+    --karrot:#ff6f0f;
+    --karrot-dark:#e85d04;
+    --karrot-soft:#fff0e6;
+    --ink:#212124;
+    --ink-2:#4e5968;
+    --muted:#868b94;
+    --line:#f0f1f4;
+    --app-w:480px;
+  }
+  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    background:#e9ebef;color:var(--ink);line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+  img{display:block;max-width:100%}
+  p{margin:0}
+  h2,h3{margin:0}
+
+  .app{
+    position:relative;width:100%;max-width:var(--app-w);min-height:100dvh;margin:0 auto;
+    background:#fff;box-shadow:0 0 48px rgba(15,23,42,.10);
+  }
+  @media (max-width:520px){
+    body{background:#fff}
+    .app{box-shadow:none}
+  }
+
+  /* ---------- 미리보기 상단 바 ---------- */
+  .preview-bar{
+    position:sticky;top:0;z-index:80;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    height:34px;padding:0 12px;
+    background:#1d1f23;color:#fff;font-size:11.5px;letter-spacing:-.1px;
+  }
+  .pb-left{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden}
+  .pb-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--karrot);box-shadow:0 0 0 3px rgba(255,111,15,.24)}
+  .pb-text{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  .pb-right{display:flex;align-items:center;gap:8px;flex:none}
+  .pb-step{font-size:11px;font-weight:700;color:#c7cbd1;font-variant-numeric:tabular-nums}
+  .pb-reset{
+    display:none;align-items:center;gap:2px;border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.08);color:#fff;font-size:11px;font-weight:600;
+    padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .pb-reset.show{display:inline-flex}
+  .pb-reset:active{background:rgba(255,255,255,.22)}
+
+  /* ---------- 화면 전환 ---------- */
+  .screen{display:none}
+  .screen.active{display:block;animation:screenIn .2s ease}
+  @keyframes screenIn{from{opacity:0}to{opacity:1}}
+
+  /* ---------- 공용 버튼 ---------- */
+  .btn-orange{
+    display:block;width:100%;height:52px;border-radius:12px;
+    background:var(--karrot);color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.2px;
+    transition:background .15s,transform .08s;
+  }
+  .btn-orange:active{background:var(--karrot-dark);transform:scale(.992)}
+
+  .fixed-cta{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:50;
+    width:100%;max-width:var(--app-w);
+    background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-top:1px solid #f0f1f3;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  /* =========================================================
+     STEP 1 · 당근 동네 피드
+     ========================================================= */
+  .k-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 16px 8px;background:#fff;
+  }
+  .k-loc{display:inline-flex;align-items:center;gap:2px;font-size:19px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+  .k-loc svg{width:20px;height:20px;stroke:#212124;stroke-width:2.4;fill:none}
+  .k-icons{display:flex;align-items:center;gap:14px}
+  .k-icon{width:24px;height:24px;display:inline-flex;color:#212124}
+  .k-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  .k-tabs{display:flex;gap:8px;padding:4px 16px 12px;overflow-x:auto;scrollbar-width:none}
+  .k-tabs::-webkit-scrollbar{display:none}
+  .k-tab{
+    flex:none;display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;
+    border:1px solid #e6e8ec;background:#fff;color:#4e5968;font-size:13px;font-weight:600;letter-spacing:-.2px;
+  }
+  .k-tab.active{background:#212124;border-color:#212124;color:#fff}
+
+  .feed{border-top:1px solid var(--line)}
+  .post{padding:14px 16px 12px;border-bottom:1px solid var(--line);background:#fff}
+  .post-head{display:flex;align-items:center;gap:10px}
+  .avatar{
+    flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    font-size:18px;line-height:1;border:1px solid rgba(0,0,0,.04);
+  }
+  .post-head-txt{min-width:0}
+  .post-author{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+  .post-meta{font-size:12px;color:var(--muted);margin-top:1px;letter-spacing:-.1px}
+  .post-text{margin-top:10px;font-size:14.5px;line-height:1.55;color:#2a2e35;letter-spacing:-.2px;word-break:keep-all}
+  .post-foot{display:flex;align-items:center;gap:14px;margin-top:11px;font-size:12px;color:var(--muted);font-weight:600}
+  .post-stat{display:inline-flex;align-items:center;gap:4px}
+  .post-stat svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 네이티브 광고 카드 */
+  .ad-card{
+    padding:14px 16px 16px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff9f4 0%,#ffffff 62%);
+    cursor:pointer;transition:background .15s;
+  }
+  .ad-card:active{background:#fff4ea}
+  .ad-avatar{
+    flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;
+    border:1px solid #eceef1;background:#fff;
+  }
+  .ad-badge{
+    display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:5px;
+    background:#f1ece6;border:1px solid #e6ded4;color:#8a7660;
+    font-size:10.5px;font-weight:700;letter-spacing:0;line-height:1;
+  }
+  .ad-more{margin-left:auto;display:inline-flex;gap:2px;padding:6px 2px}
+  .ad-more i{width:3px;height:3px;border-radius:50%;background:#b4b9c0}
+  .ad-thumb{
+    margin-top:11px;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;
+    background:#eef0f3;border:1px solid #f0ece7;
+  }
+  .ad-thumb img{width:100%;height:100%;object-fit:cover}
+  .ad-title{
+    margin:12px 2px 12px;font-size:16.5px;font-weight:800;line-height:1.4;
+    color:var(--ink);letter-spacing:-.4px;word-break:keep-all;
+  }
+  .ad-cta{
+    display:flex;align-items:center;justify-content:center;width:100%;height:46px;
+    border-radius:10px;background:var(--karrot);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.2px;
+    transition:background .15s,transform .08s;
+  }
+  .ad-cta:active{background:var(--karrot-dark);transform:scale(.995)}
+  .feed-end{padding:22px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#a0a5ad}
+
+  /* =========================================================
+     STEP 2 · 리드폼 상세 (이미지 강조형)
+     ========================================================= */
+  #step2{padding-bottom:calc(86px + env(safe-area-inset-bottom));background:#0e1626}
+  .lf-image{position:relative;background:#0e1626}
+  .lf-poster{width:100%;height:auto;display:block}
+
+  .lf-overlay{
+    position:absolute;top:0;left:0;right:0;height:18%;min-height:92px;z-index:3;
+    padding:8px 12px 0;
+    background:linear-gradient(180deg,rgba(8,12,20,.74) 0%,rgba(8,12,20,.46) 58%,rgba(8,12,20,0) 100%);
+    pointer-events:none;transition:opacity .22s ease;
+  }
+  .lf-overlay.off{opacity:0}
+  .lf-overlay > *{pointer-events:auto}
+  .lf-overlay.off > *{pointer-events:none}
+  .lf-nav{display:flex;align-items:center;height:34px}
+  .lf-back{
+    width:34px;height:34px;margin-left:-7px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;
+  }
+  .lf-back svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .lf-back:active{background:rgba(255,255,255,.16)}
+  .lf-brand{display:flex;align-items:center;gap:8px;margin-top:2px}
+  .lf-brand-logo{
+    flex:none;width:30px;height:30px;border-radius:50%;object-fit:cover;
+    background:#fff;border:1.5px solid rgba(255,255,255,.92);
+    box-shadow:0 2px 6px rgba(0,0,0,.28);
+  }
+  .lf-brand-name{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.2px;line-height:1.25;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .lf-brand-sub{
+    display:flex;align-items:center;gap:1px;margin-top:1px;
+    font-size:11.5px;font-weight:600;color:rgba(255,255,255,.94);letter-spacing:-.1px;
+    text-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;
+  }
+  .lf-brand-sub svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 오버레이 ON/OFF 토글 (우측 상단 고정) */
+  .lf-overlay-toggle{
+    position:fixed;z-index:70;top:44px;
+    right:max(12px, calc((100vw - 480px) / 2 + 12px));
+    display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 6px;
+    border-radius:999px;background:#fff;color:#212124;
+    font-size:11.5px;font-weight:800;letter-spacing:-.1px;
+    box-shadow:0 2px 10px rgba(0,0,0,.28);
+  }
+  .lf-overlay-toggle .sw{
+    position:relative;width:28px;height:17px;border-radius:999px;background:var(--karrot);
+    transition:background .18s;
+  }
+  .lf-overlay-toggle .sw::after{
+    content:"";position:absolute;top:2px;left:13px;width:13px;height:13px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .18s;
+  }
+  .lf-overlay-toggle.off .sw{background:#c4c9d0}
+  .lf-overlay-toggle.off .sw::after{left:2px}
+
+  /* =========================================================
+     STEP 3 · 신청 정보 입력
+     ========================================================= */
+  #step3{padding-bottom:calc(110px + env(safe-area-inset-bottom));background:#fff}
+  .form-top{
+    position:sticky;top:34px;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    height:52px;padding:0 6px;background:rgba(255,255,255,.97);
+    border-bottom:1px solid #f2f3f5;
+  }
+  .form-back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#212124}
+  .form-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .form-back:active{background:#f2f3f5}
+  .form-top-title{font-size:16px;font-weight:700;letter-spacing:-.2px}
+  .form-top-space{width:40px}
+
+  .leadform{padding:2px 18px 0}
+  .form-sec{padding:16px 0 4px}
+  .form-sec + .form-sec{border-top:1px solid #f2f3f5;margin-top:10px}
+  .sec-cap{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:-.1px;margin-bottom:11px}
+  .field{margin-bottom:15px}
+  .f-label{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.2px;margin-bottom:8px;
+  }
+  .req{
+    display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;
+    background:var(--karrot-soft);color:var(--karrot-dark);
+    font-size:11px;font-weight:800;letter-spacing:0;
+  }
+  .f-input{
+    display:block;width:100%;height:48px;padding:0 14px;
+    border:1px solid #dcdfe4;border-radius:10px;background:#fff;
+    font-family:inherit;font-size:15px;color:var(--ink);letter-spacing:-.1px;
+    outline:none;transition:border-color .15s,box-shadow .15s,background .15s;
+    -webkit-appearance:none;appearance:none;
+  }
+  .f-input::placeholder{color:#a9aeb6;font-size:14px}
+  .f-input:focus{border-color:var(--karrot);box-shadow:0 0 0 3px rgba(255,111,15,.14)}
+  .field.err .f-input{border-color:#f04452;background:#fff8f8}
+  .field.err .f-input:focus{box-shadow:0 0 0 3px rgba(240,68,82,.13)}
+  .f-err{display:none;margin:6px 2px 0;font-size:12px;font-weight:600;color:#f04452;line-height:1.45;word-break:keep-all}
+  .field.err .f-err,.agree-wrap.err .f-err{display:block}
+
+  .agree-wrap{
+    margin-top:12px;padding:14px 14px 12px;
+    border:1px solid #e6e8ec;border-radius:12px;background:#fafbfc;
+    transition:border-color .15s,background .15s;
+  }
+  .agree-wrap.err{border-color:#f04452;background:#fff8f8}
+  .agree-row{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+  .agree-cb{
+    -webkit-appearance:none;appearance:none;flex:none;
+    width:22px;height:22px;margin:0;border:1.5px solid #cfd4da;border-radius:6px;
+    background:#fff center/14px no-repeat;cursor:pointer;
+    transition:background-color .15s,border-color .15s;
+  }
+  .agree-cb:checked{
+    border-color:var(--karrot);background-color:var(--karrot);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  }
+  .agree-title{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-.2px;word-break:keep-all;padding-top:0}
+  .agree-title b{color:var(--karrot-dark);font-weight:800}
+  .agree-detail{
+    margin:10px 0 0 32px;font-size:12px;color:#6b7280;line-height:1.7;
+    letter-spacing:-.1px;word-break:keep-all;
+  }
+  .form-foot{margin:18px 0 0;text-align:center;font-size:11px;color:#9aa0a8;line-height:1.5;letter-spacing:-.1px}
+
+  /* =========================================================
+     STEP 4 · 신청 완료
+     ========================================================= */
+  .done-wrap{padding:46px 20px calc(30px + env(safe-area-inset-bottom));text-align:center;background:#fff;min-height:calc(100dvh - 34px)}
+  .done-icon{
+    width:72px;height:72px;border-radius:50%;margin:0 auto 20px;
+    background:var(--karrot);display:grid;place-items:center;
+    box-shadow:0 0 0 10px rgba(255,111,15,.10);
+    animation:pop .38s cubic-bezier(.2,.9,.3,1.25);
+  }
+  .done-icon svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes pop{0%{transform:scale(.55);opacity:0}100%{transform:scale(1);opacity:1}}
+  .done-title{font-size:21.5px;font-weight:800;letter-spacing:-.5px;color:var(--ink);margin-bottom:10px}
+  .done-desc{
+    font-size:14.5px;line-height:1.68;color:var(--ink-2);letter-spacing:-.2px;
+    word-break:keep-all;max-width:370px;margin:0 auto;
+  }
+  .done-summary{
+    margin:24px 0 26px;padding:14px 16px 8px;text-align:left;
+    background:#f7f8fa;border:1px solid #eceef2;border-radius:14px;
+  }
+  .sum-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:-.1px;margin-bottom:4px}
+  .sum-list{margin:0}
+  .sum-list > div{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:8px 0;border-top:1px solid #e9ecf0;font-size:13.5px}
+  .sum-list > div:first-child{border-top:none}
+  .sum-list dt{flex:none;color:#6b7280;letter-spacing:-.1px}
+  .sum-list dd{margin:0;color:var(--ink);font-weight:700;text-align:right;letter-spacing:-.1px;word-break:break-word}
+  .done-btn{max-width:370px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 미리보기 상단 바 -->
+  <div class="preview-bar" role="banner">
+    <div class="pb-left">
+      <span class="pb-dot" aria-hidden="true"></span>
+      <span class="pb-text">당근 리드폼 미리보기 · 실제 광고 시뮬레이션</span>
+    </div>
+    <div class="pb-right">
+      <span class="pb-step" id="pbStep">1 / 4</span>
+      <button class="pb-reset" id="pbReset" type="button" onclick="goStep(1)">피드로</button>
+    </div>
+  </div>
+
+  <!-- ================= STEP 1 · 당근 동네 피드 ================= -->
+  <section class="screen active" id="step1" aria-label="당근 동네 피드">
+    <header class="k-header">
+      <div class="k-loc">
+        동탄2동
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="k-icons" aria-hidden="true">
+        <span class="k-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <span class="k-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <span class="k-icon"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
+      </div>
+    </header>
+
+    <nav class="k-tabs" aria-label="피드 카테고리 (시뮬레이션)">
+      <span class="k-tab active">전체</span>
+      <span class="k-tab">동네홍보</span>
+      <span class="k-tab">중고거래</span>
+      <span class="k-tab">나눔</span>
+      <span class="k-tab">구인·구직</span>
+    </nav>
+
+    <main class="feed">
+
+      <!-- 일반 동네 글 1 -->
+      <article class="post">
+        <div class="post-head">
+          <span class="avatar" style="background:#dbeafe" aria-hidden="true">🏃</span>
+          <div class="post-head-txt">
+            <div class="post-author">아침러너</div>
+            <div class="post-meta">동탄2동 · 5분 전</div>
+          </div>
+        </div>
+        <p class="post-text">오늘 아침 날씨가 너무 좋아서 동탄호수공원 한 바퀴 뛰었어요. 주말마다 같이 러닝하실 분 있으면 댓글 주세요!</p>
+        <div class="post-foot">
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>8</span>
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>3</span>
+        </div>
+      </article>
+
+      <!-- 일반 동네 글 2 -->
+      <article class="post">
+        <div class="post-head">
+          <span class="avatar" style="background:#fde68a" aria-hidden="true">🥐</span>
+          <div class="post-head-txt">
+            <div class="post-author">동네빵순이</div>
+            <div class="post-meta">동탄2동 · 22분 전</div>
+          </div>
+        </div>
+        <p class="post-text">동탄에 새로 생긴 베이커리 다녀오신 분 계세요? 소금빵이랑 깜빠뉴가 괜찮다는 얘기를 들었어요.</p>
+        <div class="post-foot">
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>12</span>
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>9</span>
+        </div>
+      </article>
+
+      <!-- 네이티브 광고 카드 (아린마케팅) -->
+      <article class="ad-card" id="adCard" onclick="goStep(2)" aria-label="아린마케팅 광고 카드. 누르면 리드폼 상세 화면으로 이동합니다.">
+        <div class="post-head">
+          <img class="ad-avatar" src="arin_marketing_logo.png" alt="아린마케팅 프로필">
+          <div class="post-head-txt">
+            <div class="post-author">아린마케팅 <span class="ad-badge">광고</span></div>
+            <div class="post-meta">동탄2동 · 비즈프로필</div>
+          </div>
+          <span class="ad-more" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="ad-thumb">
+          <img src="karrot_checkup_thumb_v1.png" alt="건강검진 받기 전 필수! 무료 보험점검만 받아도 VVIP 건강검진권 안내">
+        </div>
+
+        <h3 class="ad-title">건강검진 전 보험점검! 무료 보장분석+검진권 안내</h3>
+
+        <button class="ad-cta" type="button" onclick="event.stopPropagation(); goStep(2);">신청하기</button>
+      </article>
+
+      <!-- 일반 동네 글 3 -->
+      <article class="post">
+        <div class="post-head">
+          <span class="avatar" style="background:#dcfce7" aria-hidden="true">🧸</span>
+          <div class="post-head-txt">
+            <div class="post-author">초보아빠</div>
+            <div class="post-meta">동탄2동 · 1시간 전</div>
+          </div>
+        </div>
+        <p class="post-text">아이가 금방 커서 안 쓰는 장난감 정리하고 있어요. 블록이랑 보드게임 있는데 필요하신 분 계시면 나눔해 드릴게요.</p>
+        <div class="post-foot">
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>17</span>
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>11</span>
+        </div>
+      </article>
+
+      <!-- 일반 동네 글 4 -->
+      <article class="post">
+        <div class="post-head">
+          <span class="avatar" style="background:#e0e7ff" aria-hidden="true">🚗</span>
+          <div class="post-head-txt">
+            <div class="post-author">주차요정</div>
+            <div class="post-meta">동탄2동 · 2시간 전</div>
+          </div>
+        </div>
+        <p class="post-text">동탄역 환승센터 주차장 주말에 많이 붐비나요? 오후에 잠깐 갔다 와야 해서요.</p>
+        <div class="post-foot">
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>4</span>
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>6</span>
+        </div>
+      </article>
+
+      <!-- 일반 동네 글 5 -->
+      <article class="post">
+        <div class="post-head">
+          <span class="avatar" style="background:#fce7f3" aria-hidden="true">☕</span>
+          <div class="post-head-txt">
+            <div class="post-author">카페투어</div>
+            <div class="post-meta">동탄2동 · 3시간 전</div>
+          </div>
+        </div>
+        <p class="post-text">커피 맛있고 오래 앉아 있기 좋은 동탄 카페 추천 부탁드려요. 조용한 곳이면 더 좋아요!</p>
+        <div class="post-foot">
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>15</span>
+          <span class="post-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>13</span>
+        </div>
+      </article>
+
+      <p class="feed-end">— 동네 글을 모두 불러왔어요 —</p>
+    </main>
+  </section>
+
+  <!-- ================= STEP 2 · 리드폼 상세 (이미지 강조형) ================= -->
+  <section class="screen" id="step2" aria-label="리드폼 상세 화면">
+    <div class="lf-image">
+      <img class="lf-poster" src="karrot_checkup_leadform_9x16.png" alt="건강검진 전 보험점검! 무료 보장분석만 받아도 VVIP 건강검진권 안내">
+
+      <!-- 상단 약 18% 영역 오버레이 (기본 ON) -->
+      <div class="lf-overlay" id="lfOverlay">
+        <div class="lf-nav">
+          <button class="lf-back" type="button" onclick="goStep(1)" aria-label="뒤로가기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+        <div class="lf-brand">
+          <img class="lf-brand-logo" src="arin_marketing_logo.png" alt="아린마케팅 로고">
+          <div>
+            <div class="lf-brand-name">아린마케팅</div>
+            <div class="lf-brand-sub">신청은 아린마케팅에서 운영해요
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오버레이 ON/OFF 토글 -->
+      <button class="lf-overlay-toggle" id="overlayToggle" type="button" onclick="toggleOverlay()" aria-pressed="true" aria-label="상단 오버레이 표시 전환">
+        <span class="sw" aria-hidden="true"></span>
+        <span id="overlayToggleTxt">오버레이 ON</span>
+      </button>
+    </div>
+
+    <div class="fixed-cta">
+      <button class="btn-orange" type="button" onclick="goStep(3)">신청하기</button>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3 · 신청 정보 입력 ================= -->
+  <section class="screen" id="step3" aria-label="질문 및 동의 입력 화면">
+    <header class="form-top">
+      <button class="form-back" type="button" onclick="goStep(2)" aria-label="뒤로가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="form-top-title">신청 정보 입력</span>
+      <span class="form-top-space" aria-hidden="true"></span>
+    </header>
+
+    <form class="leadform" id="leadForm" novalidate onsubmit="event.preventDefault(); submitForm();">
+
+      <div class="form-sec">
+        <div class="sec-cap">연락처 정보</div>
+        <div class="field">
+          <label class="f-label" for="nameInput">이름</label>
+          <input class="f-input" id="nameInput" type="text" value="홍길동" autocomplete="name" placeholder="이름을 입력해 주세요">
+        </div>
+        <div class="field">
+          <label class="f-label" for="phoneInput">휴대폰 번호</label>
+          <input class="f-input" id="phoneInput" type="tel" inputmode="tel" value="010-1234-5678" autocomplete="tel" placeholder="010-0000-0000">
+        </div>
+      </div>
+
+      <div class="form-sec">
+        <div class="sec-cap">질문</div>
+
+        <div class="field" id="q1Field">
+          <label class="f-label" for="q1"><span class="req">필수</span>상담 가능 지역</label>
+          <input class="f-input" id="q1" type="text" placeholder="예) 동탄, 수원, 오산 등" autocomplete="off">
+          <p class="f-err" id="q1Err">상담 가능 지역을 입력해 주세요.</p>
+        </div>
+
+        <div class="field" id="q2Field">
+          <label class="f-label" for="q2"><span class="req">필수</span>현재 납부 중인 월 보험료 (가족 포함)</label>
+          <input class="f-input" id="q2" type="text" placeholder="예) 월 25만원 (모르시면 '잘 모름' 입력)" autocomplete="off">
+          <p class="f-err" id="q2Err">답변을 입력해 주세요. 모르시면 '잘 모름'이라고 적어 주세요.</p>
+        </div>
+      </div>
+
+      <div class="agree-wrap" id="agreeField">
+        <label class="agree-row" for="agree">
+          <input class="agree-cb" id="agree" type="checkbox" aria-describedby="agreeErr">
+          <span class="agree-title"><b>(필수)</b> 당근마켓·아린마케팅 개인정보 수집·이용 및 제3자 제공에 동의합니다</span>
+        </label>
+        <div class="agree-detail">
+          · 수집·이용 항목: 이름, 휴대폰 번호, 상담 가능 지역, 현재 납부 중인 월 보험료<br>
+          · 이용 목적: 1:1 무료 보장분석 및 VVIP 건강검진권 안내·상담 연락<br>
+          · 제공·위탁: 당근마켓, 아린마케팅, (주)케이엠아이에셋 등
+        </div>
+        <p class="f-err" id="agreeErr">개인정보 수집·이용 및 제3자 제공 동의가 필요해요.</p>
+      </div>
+
+      <p class="form-foot">아린마케팅 · (주)케이엠아이에셋 · KMI에셋준법 심의필 제20261200019호</p>
+    </form>
+
+    <div class="fixed-cta">
+      <button class="btn-orange" type="button" onclick="submitForm()">신청 완료</button>
+    </div>
+  </section>
+
+  <!-- ================= STEP 4 · 신청 완료 ================= -->
+  <section class="screen" id="step4" aria-label="신청 완료 화면">
+    <div class="done-wrap">
+      <div class="done-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 class="done-title">신청이 완료되었어요</h2>
+      <p class="done-desc">건강검진 전 보험점검! 담당자가 순차적으로 연락드려 1:1 무료 보장분석 및 VVIP 건강검진권 안내를 도와드릴게요. (문의: iwbow@naver.com)</p>
+
+      <div class="done-summary">
+        <div class="sum-title">접수 내용</div>
+        <dl class="sum-list">
+          <div><dt>이름</dt><dd id="sumName">홍길동</dd></div>
+          <div><dt>휴대폰 번호</dt><dd id="sumPhone">010-1234-5678</dd></div>
+          <div><dt>상담 가능 지역</dt><dd id="sumQ1">-</dd></div>
+          <div><dt>현재 납부 중인 월 보험료</dt><dd id="sumQ2">-</dd></div>
+        </dl>
+      </div>
+
+      <button class="btn-orange done-btn" type="button" onclick="resetToFeed()">처음(피드)으로 돌아가기</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var DEFAULT_NAME = '홍길동';
+  var DEFAULT_PHONE = '010-1234-5678';
+  var currentStep = 1;
+
+  function $(id) { return document.getElementById(id); }
+
+  window.goStep = function (n) {
+    currentStep = n;
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) {
+      screens[i].classList.toggle('active', screens[i].id === 'step' + n);
+    }
+    $('pbStep').textContent = n + ' / 4';
+    $('pbReset').classList.toggle('show', n > 1);
+    if (n === 4) fillSummary();
+    window.scrollTo(0, 0);
+  };
+
+  window.toggleOverlay = function () {
+    var overlay = $('lfOverlay');
+    var btn = $('overlayToggle');
+    var isOff = overlay.classList.toggle('off');
+    btn.classList.toggle('off', isOff);
+    btn.setAttribute('aria-pressed', isOff ? 'false' : 'true');
+    $('overlayToggleTxt').textContent = isOff ? '오버레이 OFF' : '오버레이 ON';
+  };
+
+  function setFieldError(fieldId, hasError) {
+    var el = $(fieldId);
+    el.classList.toggle('err', hasError);
+    return hasError ? el : null;
+  }
+
+  window.submitForm = function () {
+    var q1 = $('q1'), q2 = $('q2'), agree = $('agree');
+    var firstError = null;
+
+    var e1 = setFieldError('q1Field', !q1.value.trim());
+    if (e1 && !firstError) firstError = e1;
+
+    var e2 = setFieldError('q2Field', !q2.value.trim());
+    if (e2 && !firstError) firstError = e2;
+
+    var e3 = setFieldError('agreeField', !agree.checked);
+    if (e3 && !firstError) firstError = e3;
+
+    if (firstError) {
+      firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    goStep(4);
+  };
+
+  function fillSummary() {
+    var name = $('nameInput').value.trim() || DEFAULT_NAME;
+    var phone = $('phoneInput').value.trim() || DEFAULT_PHONE;
+    $('sumName').textContent = name;
+    $('sumPhone').textContent = phone;
+    $('sumQ1').textContent = $('q1').value.trim();
+    $('sumQ2').textContent = $('q2').value.trim();
+  }
+
+  window.resetToFeed = function () {
+    resetForm();
+    goStep(1);
+  };
+
+  function resetForm() {
+    $('nameInput').value = DEFAULT_NAME;
+    $('phoneInput').value = DEFAULT_PHONE;
+    $('q1').value = '';
+    $('q2').value = '';
+    $('agree').checked = false;
+    var errIds = ['q1Field', 'q2Field', 'agreeField'];
+    for (var i = 0; i < errIds.length; i++) $(errIds[i]).classList.remove('err');
+  }
+
+  // 입력 시 에러 표시 해제
+  ['q1', 'q2'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      if (el.value.trim()) el.closest('.field').classList.remove('err');
+    });
+  });
+  $('agree').addEventListener('change', function (e) {
+    if (e.target.checked) $('agreeField').classList.remove('err');
+  });
+})();
+</script>
+</body>
+</html>

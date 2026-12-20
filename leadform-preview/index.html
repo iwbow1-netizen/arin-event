@@ -163,7 +163,7 @@
     background:linear-gradient(180deg,rgba(8,12,20,.74) 0%,rgba(8,12,20,.46) 58%,rgba(8,12,20,0) 100%);
     pointer-events:none;transition:opacity .22s ease;
   }
-  .lf-overlay.off{opacity:0}
+  .lf-overlay.off{opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
   .lf-overlay > *{pointer-events:auto}
   .lf-overlay.off > *{pointer-events:none}
   .lf-nav{display:flex;align-items:center;height:34px}
@@ -552,7 +552,7 @@
         <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
       <h2 class="done-title">신청이 완료되었어요</h2>
-      <p class="done-desc">건강검진 전 보험점검! 담당자가 순차적으로 연락드려 1:1 무료 보장분석 및 VVIP 건강검진권 안내를 도와드릴게요. (문의: iwbow@naver.com)</p>
+      <p class="done-desc">건강검진 전 보험점검! 담당자가 순차적으로 연락드려 1:1 무료 보장분석 및 VVIP 건강검진권 안내를 도와드릴게요. <span style="white-space:nowrap">(문의: iwbow@naver.com)</span></p>
 
       <div class="done-summary">
         <div class="sum-title">접수 내용</div>
